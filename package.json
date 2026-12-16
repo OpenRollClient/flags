@@ -1,0 +1,38 @@
+{
+  "name": "@openrollclient/flags",
+  "version": "0.1.0",
+  "description": "Pure, zero-dependency bitwise flag operations for TypeScript/JavaScript. Works with any enum-based flag system. Zero-copy, value-type semantics.",
+  "keywords": [
+    "bitwise",
+    "enum",
+    "flags",
+    "typescript",
+    "zero-copy"
+  ],
+  "license": "MIT",
+  "author": "ORC",
+  "repository": "github:OpenRollClient/flags",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/flags.js",
+  "module": "./dist/flags.js",
+  "types": "./dist/flags.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/flags.d.ts",
+      "import": "./dist/flags.js",
+      "require": "./dist/flags.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts"
+    }
+  },
+  "engines": {
+    "node": ">=22.17.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
