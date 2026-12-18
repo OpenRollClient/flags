@@ -14,11 +14,7 @@ values and return plain `number` values.
 
 ```bash
 bun add @openrollclient/flags
-# or
-npm install @openrollclient/flags
 ```
-
-Node.js 22.17 or later supports both `import` and `require()`.
 
 ## Layers
 
@@ -57,6 +53,13 @@ Flags.toArray(perms, EPerm) // [Admin, Editor]
 ```ts
 import { createFlagsMixin } from '@openrollclient/flags'
 
+enum EPerm {
+  None = 0,
+  Admin = 1 << 0,
+  Editor = 1 << 1,
+  Viewer = 1 << 2,
+}
+
 const PermMixin = createFlagsMixin<EPerm>()
 
 class User extends PermMixin {
@@ -86,6 +89,13 @@ Because of the prototype extension:
 ```ts
 import '@openrollclient/flags'
 
+enum EPerm {
+  None = 0,
+  Admin = 1 << 0,
+  Editor = 1 << 1,
+  Viewer = 1 << 2,
+}
+
 const perms = (EPerm.Admin | EPerm.Editor) as number
 perms.has(EPerm.Admin) // true
 perms.add(EPerm.Viewer) // new number
@@ -107,6 +117,7 @@ const slots = new FlagIndex([
   { flag: 1 << 2, name: 'hands' },
 ])
 
+const value = 1 << 1
 slots.get(1 << 1) // { flag: 2, name: 'chest' } — O(1)
 slots.first(value) // first entry in registry order whose bit is set
 slots.all(value) // every match, in registry order (allocates)
@@ -176,4 +187,4 @@ MIT
 
 ## Release archive
 
-[Download the built npm archive](https://github.com/OpenRollClient/flags/releases/tag/v0.1.0). Install the downloaded file with `npm install ./openrollclient-flags-0.1.0.tgz`.
+[Download the built package archive](https://github.com/OpenRollClient/flags/releases/tag/v0.1.0). Install the downloaded file with `bun add ./openrollclient-flags-0.1.0.tgz`.
